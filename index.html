@@ -1,2994 +1,755 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome — 링크 모음 &amp; 포트폴리오 허브</title>
+  <title>Welcome — 링크 모음 & 포트폴리오 허브</title>
   <style>
     :root {
-      --bg: #f6f7fb;
-      --bg-mesh-1: rgba(99, 102, 241, 0.12);
-      --bg-mesh-2: rgba(56, 189, 248, 0.11);
-      --bg-mesh-3: rgba(244, 114, 182, 0.08);
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --surface-muted: #eef0f6;
-      --surface-hover: #f9fafd;
-      --border: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.14);
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-soft: rgba(79, 70, 229, 0.1);
-      --accent: #0ea5e9;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.12);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.11);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.14);
-      --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.25);
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --radius-full: 999px;
-      --header-bg: rgba(246, 247, 251, 0.78);
-      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    html[data-theme="dark"] {
-      --bg: #0b0f19;
-      --bg-mesh-1: rgba(99, 102, 241, 0.18);
-      --bg-mesh-2: rgba(14, 165, 233, 0.14);
-      --bg-mesh-3: rgba(236, 72, 153, 0.1);
-      --surface: rgba(19, 26, 41, 0.84);
-      --surface-solid: #131a29;
-      --surface-muted: #1b2438;
-      --surface-hover: #182135;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.17);
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #192030;
+      --border: rgba(255,255,255,0.09);
       --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --primary: #818cf8;
-      --primary-hover: #a5b4fc;
-      --primary-soft: rgba(129, 140, 248, 0.16);
-      --accent: #38bdf8;
-      --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.15);
-      --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.16);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.15);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 16px 36px -14px rgba(0, 0, 0, 0.55);
-      --shadow-lg: 0 28px 68px -20px rgba(0, 0, 0, 0.72);
-      --header-bg: rgba(11, 15, 25, 0.78);
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #818cf8;
+      --accent-bg: rgba(99,102,241,0.14);
+      --danger: #ef4444;
+      --ok: #10b981;
+      --shadow: 0 12px 32px rgba(0,0,0,0.35);
+      --radius: 16px;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: rgba(15,23,42,0.1);
+      --text: #0f172a;
+      --muted: #526071;
+      --accent: #4f46e5;
+      --accent-2: #6366f1;
+      --accent-bg: rgba(79,70,229,0.1);
+      --shadow: 0 10px 26px rgba(15,23,42,0.07);
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Inter", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 65% 45% at 15% -5%, var(--bg-mesh-1), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 88% 8%, var(--bg-mesh-2), transparent 55%),
-        radial-gradient(ellipse 50% 45% at 50% 100%, var(--bg-mesh-3), transparent 60%);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-bottom: 96px;
     }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Glass Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--header-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
       border-bottom: 1px solid var(--border);
     }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 64px;
+    .nav {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
+    .brand { font-weight: 800; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .brand-dot {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      font-weight: 800;
-      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
-
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid transparent;
-      border-radius: var(--radius-full);
-      padding: 8px 15px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.55);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface-solid);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-secondary);
-      border-color: var(--border);
-    }
-
-    .btn-ghost:hover {
-      background: var(--surface-muted);
-      color: var(--text);
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: transparent;
-    }
-
-    .btn-danger:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-icon {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border-radius: var(--radius-full);
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-    }
-
-    .user-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px 4px 4px;
-      border-radius: var(--radius-full);
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color var(--transition), background-color var(--transition);
-      max-width: 170px;
-    }
-
-    .user-chip:hover {
-      border-color: var(--primary);
-    }
-
-    .user-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .user-chip-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* Firebase Notice Banner */
-    .firebase-banner {
-      margin-top: 16px;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      background: var(--warning-soft);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      color: var(--text);
-      font-size: 0.84rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .firebase-banner.connected {
-      background: var(--success-soft);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-
-    .firebase-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 56px 0 36px;
-      text-align: center;
-      position: relative;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
-    }
-
-    .hero-eyebrow-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 0 4px var(--success-soft);
-    }
-
-    .hero-title {
-      margin: 0 auto 14px;
-      font-size: clamp(2.4rem, 6vw, 4.3rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      max-width: 900px;
-      word-break: keep-all;
-    }
-
-    .hero-title-gradient {
-      background: linear-gradient(120deg, #4f46e5 0%, #0ea5e9 55%, #ec4899 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    html[data-theme="dark"] .hero-title-gradient {
-      background: linear-gradient(120deg, #a5b4fc 0%, #38bdf8 55%, #f472b6 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* Hidden Admin Trigger — blends naturally inside "Welcome" */
-    #adminTrigger {
-      display: inline-block;
-      cursor: pointer;
-      color: inherit;
-      -webkit-text-fill-color: currentColor;
-      background: none;
-      border: none;
-      padding: 0 1px;
-      margin: 0 -1px;
-      font: inherit;
-      letter-spacing: inherit;
-      line-height: inherit;
-      border-radius: 6px;
-      transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .hero-title-gradient #adminTrigger {
-      color: inherit;
-      background: linear-gradient(120deg, #4f46e5 0%, #4338ca 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    html[data-theme="dark"] .hero-title-gradient #adminTrigger {
-      background: linear-gradient(120deg, #a5b4fc 0%, #818cf8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    #adminTrigger:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.12);
-    }
-
-    #adminTrigger:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 4px;
-    }
-
-    .admin-active-pill {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      margin: 12px auto 0;
-      padding: 5px 12px;
-      border-radius: var(--radius-full);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      width: fit-content;
-    }
-
-    body.admin-mode .admin-active-pill {
-      display: inline-flex;
-    }
-
-    .hero-subtitle {
-      margin: 0 auto 28px;
-      max-width: 600px;
-      font-size: clamp(0.98rem, 2vw, 1.12rem);
-      color: var(--text-secondary);
-      word-break: keep-all;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-
-    /* Bento Quick Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      text-align: center;
-      backdrop-filter: blur(12px);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stat-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      font-weight: 500;
-    }
-
-    /* Control Bar (Tabs + Search + Categories) */
-    .controls-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin: 12px 0 24px;
-      box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(14px);
-    }
-
-    .controls-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .tab-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface-muted);
-      padding: 4px;
-      border-radius: var(--radius-full);
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 7px 14px;
-      border-radius: var(--radius-full);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-    }
-
-    .tab-btn.active {
-      background: var(--surface-solid);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-    }
-
-    .tab-count {
-      font-size: 0.72rem;
-      padding: 1px 7px;
-      border-radius: var(--radius-full);
-      background: var(--surface-muted);
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .tab-btn.active .tab-count {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .search-sort-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      max-width: 440px;
-      min-width: 240px;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-      display: flex;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 9px 34px 9px 38px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 2px 5px;
-      font-size: 0.85rem;
-      display: none;
-    }
-
-    .search-clear.visible {
-      display: block;
-    }
-
-    .sort-select {
-      padding: 9px 12px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .category-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text-secondary);
-      padding: 6px 13px;
-      border-radius: var(--radius-full);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .pill-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .pill-btn.active {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-    }
-
-    /* Section Header */
-    .hub-section {
-      margin-bottom: 44px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .section-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 1.28rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .origin-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: var(--radius-full);
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    .origin-official {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .origin-community {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .section-sub {
-      margin: 4px 0 0;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* Portfolio Card Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .site-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-      position: relative;
-    }
-
-    .site-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .card-thumb {
-      height: 112px;
-      padding: 16px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card-thumb::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.34), transparent 55%);
-      pointer-events: none;
-    }
-
-    .card-emoji-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.24);
-      position: relative;
-      z-index: 1;
-    }
-
-    html[data-theme="dark"] .card-emoji-box {
-      background: rgba(15, 23, 42, 0.72);
-    }
-
-    .card-badges-top {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .badge-category {
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      background: rgba(15, 23, 42, 0.7);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      backdrop-filter: blur(6px);
-    }
-
-    .badge-source {
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      font-size: 0.68rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.88);
-      color: #0f172a;
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-title {
-      margin: 0 0 6px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.32;
-    }
-
-    .card-desc {
-      margin: 0 0 12px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      flex: 1;
-      word-break: keep-all;
-    }
-
-    .card-meta-creator {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 16px;
-    }
-
-    .tag-chip {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      background: var(--surface-muted);
-      padding: 3px 9px;
-      border-radius: var(--radius-full);
-      font-weight: 600;
-      cursor: pointer;
-      transition: color var(--transition), background-color var(--transition);
-    }
-
-    .tag-chip:hover {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .card-reactions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .react-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: var(--radius-full);
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .react-btn:hover {
-      background: var(--surface-muted);
-      color: var(--text);
-    }
-
-    .react-btn.liked {
-      color: #e11d48;
-      background: rgba(225, 29, 72, 0.09);
-    }
-
-    .react-btn.bookmarked {
-      color: #d97706;
-      background: rgba(217, 119, 6, 0.12);
-    }
-
-    .visit-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 14px;
-      border-radius: var(--radius-full);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: all var(--transition);
-    }
-
-    .visit-btn:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* Admin Controls inside Card */
-    .admin-card-actions {
-      display: none;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      padding: 8px 14px;
-      background: var(--surface-muted);
-      border-top: 1px dashed var(--border-strong);
-    }
-
-    body.admin-mode .admin-card-actions {
-      display: flex;
-    }
-
-    .admin-inline-btn {
-      display: none;
-    }
-
-    body.admin-mode .admin-inline-btn {
-      display: inline-flex;
-    }
-
-    /* Community Empty / Upload CTA Card */
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 24px;
-      background: var(--surface);
-      border: 1.5px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      color: var(--text-secondary);
-    }
-
-    .empty-state-emoji {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-    }
-
-    .empty-state h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .empty-state p {
-      margin: 0 0 18px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* Community Upload Promo Box */
-    .upload-cta-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding: 22px 24px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(125deg, rgba(79, 70, 229, 0.1), rgba(14, 165, 233, 0.1));
-      border: 1px solid rgba(79, 70, 229, 0.18);
-      margin-top: 22px;
-    }
-
-    .upload-cta-banner h3 {
-      margin: 0 0 4px;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .upload-cta-banner p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    /* Floating Bottom Admin Toolbar */
-    .admin-toolbar {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%) translateY(140%);
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.92);
-      color: #f8fafc;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow-lg);
-      max-width: calc(100vw - 24px);
-      overflow-x: auto;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      scrollbar-width: none;
-    }
-
-    .admin-toolbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    body.admin-mode .admin-toolbar {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .admin-tb-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #a5b4fc;
-      padding: 0 8px 0 4px;
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .admin-tb-btn {
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      border-radius: 12px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .admin-tb-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .admin-tb-btn.highlight {
-      background: #4f46e5;
-      border-color: #6366f1;
-      color: #fff;
-    }
-
-    .admin-tb-btn.highlight:hover {
-      background: #4338ca;
-    }
-
-    .admin-tb-btn.exit {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: rgba(248, 113, 113, 0.35);
-      color: #fecaca;
-    }
-
-    .admin-tb-btn.exit:hover {
-      background: rgba(239, 68, 68, 0.38);
-    }
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero { padding: 62px 0 36px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900; letter-spacing: -0.03em; margin-bottom: 10px;
+    }
+    .admin-w {
+      cursor: pointer; display: inline-block; transition: color 0.15s;
+      color: var(--accent-2);
+    }
+    .admin-w:hover { color: var(--ok); }
+    .hero p { color: var(--muted); max-width: 580px; margin: 0 auto 22px; font-size: 1rem; }
+    .hero-meta {
+      display: inline-flex; gap: 8px; align-items: center; font-size: 0.82rem;
+      color: var(--muted); background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px;
+    }
+    .top-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .tabs { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .tab {
+      padding: 7px 14px; border-radius: 9px; border: none; background: transparent;
+      font-size: 0.86rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #fff; }
+    .search-box {
+      flex: 1; min-width: 220px; max-width: 340px;
+      padding: 9px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); outline: none; font-size: 0.9rem;
+    }
+    .search-box:focus { border-color: var(--accent-2); }
+    .cats { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
+    }
+    .chip.active { background: var(--accent-bg); color: var(--accent-2); border-color: var(--accent-2); font-weight: 800; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.15s, border-color 0.15s; box-shadow: var(--shadow);
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent-2); }
+    .thumb {
+      height: 88px; display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; position: relative;
+    }
+    .thumb-emoji { font-size: 2rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28)); }
+    .badge {
+      font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: rgba(0,0,0,0.38); color: #fff; backdrop-filter: blur(6px);
+    }
+    .badge.community { background: rgba(16,185,129,0.85); color: #052e1e; }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-cat { font-size: 0.75rem; font-weight: 700; color: var(--accent-2); }
+    .card-title { font-size: 1.08rem; font-weight: 800; line-height: 1.3; }
+    .card-title a:hover { color: var(--accent-2); text-decoration: underline; }
+    .card-desc { font-size: 0.87rem; color: var(--muted); }
+    .url-chip {
+      font-size: 0.74rem; color: var(--muted); background: var(--surface-2);
+      padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag { font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+    .card-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .creator { font-size: 0.76rem; color: var(--muted); }
+    .card-actions { display: flex; gap: 6px; align-items: center; }
+    .like-btn {
+      border: 1px solid var(--border); background: var(--surface-2); border-radius: 8px;
+      padding: 4px 9px; font-size: 0.78rem; cursor: pointer;
+    }
+    .like-btn.liked { border-color: #f43f5e; color: #fb7185; }
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 48px 16px;
+      color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    }
+
+    /* Admin Mode */
+    .admin-only { display: none !important; }
+    body.admin-mode .admin-only { display: inline-flex !important; }
+    .admin-bar {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; border: 1px solid var(--accent-2); border-radius: 14px;
+      padding: 10px 14px; display: none; gap: 7px; flex-wrap: wrap; justify-content: center;
+      align-items: center; z-index: 120; box-shadow: var(--shadow); max-width: 95vw;
+    }
+    body.admin-mode .admin-bar { display: flex; }
+    .admin-bar-label { font-size: 0.8rem; font-weight: 800; color: #a5b4fc; margin-right: 4px; }
 
     /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 92px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.84rem;
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.82rem;
+      border-top: 1px solid var(--border); margin-top: 48px; padding: 26px 0;
     }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.18s ease;
-    }
-
+    .modal-bg.show { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 520px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: calc(100vh - 32px);
-      display: flex;
-      flex-direction: column;
+      width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow);
     }
-
-    .modal-sm {
-      max-width: 390px;
+    .modal h3 { font-size: 1.15rem; margin-bottom: 14px; }
+    .fields { display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 0.9rem; outline: none;
     }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-2); }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .err { color: #f87171; font-size: 0.8rem; min-height: 16px; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    .shake { animation: shake 0.28s ease; }
 
-    .modal-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .modal-close {
-      border: none;
-      background: var(--surface-muted);
-      color: var(--text-secondary);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    .modal-close:hover {
-      background: var(--border-strong);
-      color: var(--text);
-    }
-
-    .modal-body {
-      padding: 20px 22px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-footer {
-      padding: 14px 22px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      background: var(--surface-hover);
-    }
-
-    /* Form Controls */
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .form-hint {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .form-input, .form-select, .form-textarea {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-      background: var(--surface-solid);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 76px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-error {
-      font-size: 0.8rem;
-      color: var(--danger);
-      font-weight: 600;
-      min-height: 18px;
-    }
-
-    /* Emoji & Gradient Picker */
-    .picker-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .emoji-opt {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.16s ease;
-    }
-
-    .emoji-opt.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      transform: scale(1.06);
-    }
-
-    .grad-opt {
-      width: 38px;
-      height: 28px;
-      border-radius: 9px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .grad-opt.selected {
-      border-color: var(--text);
-      transform: scale(1.08);
-    }
-
-    /* Category Manager List */
-    .cat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .cat-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .add-cat-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* Google Sign-in Styled Button */
-    .google-login-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 11px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .google-login-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-    }
-
-    .demo-note {
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--primary-soft);
-      color: var(--text);
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-
-    .preset-accounts {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .preset-account-btn {
-      padding: 5px 10px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      font-size: 0.76rem;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .preset-account-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--surface-muted);
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    /* Toasts */
-    .toast-stack {
-      position: fixed;
-      top: 78px;
-      right: 18px;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-
+    /* Toast */
     .toast {
-      background: rgba(15, 23, 42, 0.94);
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      max-width: 320px;
-      animation: toastIn 0.22s ease;
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 0.86rem; box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 300;
     }
-
-    .toast.success {
-      background: #065f46;
-    }
-
-    .toast.error {
-      background: #991b1b;
-    }
-
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateX(16px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
-    }
-
-    .shake {
-      animation: shake 0.36s ease;
-    }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 0 14px;
-      }
-
-      .hero {
-        padding: 36px 0 26px;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .form-row-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .search-sort-row {
-        max-width: none;
-        width: 100%;
-      }
-
-      .header-inner {
-        gap: 8px;
-      }
-
-      .brand-text {
-        display: none;
-      }
-
-      .btn-label-desktop {
-        display: none;
-      }
-
-      .admin-toolbar {
-        bottom: 12px;
-        border-radius: 16px;
-        padding: 8px 10px;
-      }
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <!-- Glass Top Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" id="headerBrandLink">
-        <span class="brand-dot" id="brandBadge">H</span>
-        <span class="brand-text" id="brandName">My Creative Hub</span>
-      </a>
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="headerUploadBtn">
-          <span>＋</span>
-          <span>내 사이트 업로드</span>
-        </button>
-        <button type="button" class="btn btn-secondary btn-sm" id="authBtn">
-          <span>로그인</span>
-        </button>
-        <button type="button" class="user-chip" id="userChip" style="display:none;" title="계정 관리">
-          <span class="user-avatar" id="userAvatar">U</span>
-          <span class="user-chip-name" id="userChipName">게스트</span>
-        </button>
-        <button type="button" class="btn btn-ghost btn-icon" id="themeToggleBtn" aria-label="다크 모드 전환" title="테마 전환">
-          <span id="themeIcon">🌙</span>
-        </button>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span><span id="navBrand">My Web Hub</span></div>
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="loginBtn" type="button">Google 로그인</button>
+        <button class="btn btn-primary btn-sm" id="uploadOpenBtn" type="button">+ 내 사이트 업로드</button>
+        <button class="btn btn-sm" id="themeBtn" type="button">☀️ / 🌙</button>
       </div>
     </div>
   </header>
 
-  <main class="container" id="top">
-    <!-- Optional Firebase Status Notice -->
-    <div class="firebase-banner" id="firebaseBanner" style="display:none;">
-      <div class="firebase-banner-left">
-        <span id="firebaseBannerIcon">🧪</span>
-        <span id="firebaseBannerText">현재 <strong>데모 모드</strong>로 동작 중입니다. Firebase 키를 연결하면 실제 Google 로그인과 실시간 방문자 DB를 사용할 수 있어요.</span>
-      </div>
-      <button type="button" class="btn btn-secondary btn-sm" id="firebaseGuideBtn">연동 안내 보기</button>
-    </div>
-
-    <!-- Hero Section -->
+  <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        <span id="heroEyebrowText">링크 모음 &amp; 포트폴리오 허브</span>
-      </div>
-      <h1 class="hero-title" id="heroTitleWrap">
-        <span class="hero-title-gradient"><button type="button" id="adminTrigger" aria-label="Welcome의 W">W</button><span id="heroWelcomeRest">elcome</span></span>
-        <span id="heroTitleSuffix"> to My Hub</span>
-      </h1>
-      <p class="hero-subtitle" id="heroSubtitle">직접 만든 웹 도구와 창작 프로젝트를 한곳에 모았어요. 방문자분들의 멋진 사이트도 자유롭게 공유해 주세요!</p>
-      <div class="hero-cta-row">
-        <button type="button" class="btn btn-primary" id="heroUploadBtn">＋ 내 사이트 업로드</button>
-        <a href="#officialSection" class="btn btn-secondary">포트폴리오 둘러보기</a>
-        <button type="button" class="btn btn-ghost admin-inline-btn" id="heroEditShortcut">✏️ 히어로 문구 수정</button>
-      </div>
-      <div class="admin-active-pill">
-        <span>🛠️</span>
-        <span>관리자 편집 모드가 활성화되었습니다</span>
-      </div>
-
-      <!-- Quick Stats Bento -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-value" id="statOfficial">5</div>
-          <div class="stat-label">공식 포트폴리오</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statCommunity">0</div>
-          <div class="stat-label">커뮤니티 공유</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statLikes">0</div>
-          <div class="stat-label">누적 좋아요</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statBookmarks">0</div>
-          <div class="stat-label">내 북마크</div>
-        </div>
-      </div>
+      <h1><span class="admin-w" id="adminTrigger" title="관리자">W</span>elcome</h1>
+      <p id="heroSub">내가 만든 웹사이트와 방문자들이 공유한 멋진 사이트를 카테고리별로 한곳에 모아뒀어요.</p>
+      <div class="hero-meta" id="heroMeta">공식 사이트 5개 · 커뮤니티 0개</div>
     </section>
 
-    <!-- Filters & Search Panel -->
-    <section class="controls-panel" aria-label="검색 및 필터">
-      <div class="controls-top">
-        <div class="tab-group" role="tablist" id="sourceTabs">
-          <button type="button" class="tab-btn active" data-tab="all">
-            <span>전체</span>
-            <span class="tab-count" id="tabCountAll">0</span>
-          </button>
-          <button type="button" class="tab-btn" data-tab="official">
-            <span>내 포트폴리오</span>
-            <span class="tab-count" id="tabCountOfficial">0</span>
-          </button>
-          <button type="button" class="tab-btn" data-tab="community">
-            <span>커뮤니티</span>
-            <span class="tab-count" id="tabCountCommunity">0</span>
-          </button>
-          <button type="button" class="tab-btn" data-tab="bookmarked">
-            <span>북마크 ★</span>
-            <span class="tab-count" id="tabCountBookmarked">0</span>
-          </button>
+    <section class="controls">
+      <div class="top-bar">
+        <div class="tabs">
+          <button class="tab active" data-tab="all">전체</button>
+          <button class="tab" data-tab="official">내 포트폴리오</button>
+          <button class="tab" data-tab="community">커뮤니티 공유</button>
         </div>
-
-        <div class="search-sort-row">
-          <div class="search-wrap">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </span>
-            <input type="search" class="search-input" id="searchInput" placeholder="제목, 소개, 태그, 제작자 검색..." />
-            <button type="button" class="search-clear" id="searchClearBtn" aria-label="검색어 지우기">✕</button>
-          </div>
-          <select class="sort-select" id="sortSelect" aria-label="정렬 기준">
-            <option value="default">기본순</option>
-            <option value="likes">인기순 ♥</option>
-            <option value="newest">최신순</option>
-            <option value="name">이름순</option>
-          </select>
-        </div>
+        <input class="search-box" id="searchInput" type="search" placeholder="제목, 설명, 태그, 제작자 검색..." />
       </div>
-      <div class="category-pills" id="categoryPills"></div>
+      <div class="cats" id="catRow"></div>
     </section>
 
-    <!-- Official Portfolio Section -->
-    <section class="hub-section" id="officialSection">
-      <div class="section-head">
-        <div>
-          <div class="section-title-wrap">
-            <h2 class="section-title">내 포트폴리오</h2>
-            <span class="origin-badge origin-official">★ 공식 허브</span>
-          </div>
-          <p class="section-sub">직접 기획하고 만든 프로젝트 아카이브입니다.</p>
-        </div>
-        <button type="button" class="btn btn-secondary btn-sm admin-inline-btn" id="sectionAddOfficialBtn">＋ 공식 사이트 추가</button>
-      </div>
-      <div class="cards-grid" id="officialGrid"></div>
-    </section>
-
-    <!-- Community Shared Sites Section -->
-    <section class="hub-section" id="communitySection">
-      <div class="section-head">
-        <div>
-          <div class="section-title-wrap">
-            <h2 class="section-title">커뮤니티 공유 사이트</h2>
-            <span class="origin-badge origin-community">🌐 방문자 참여</span>
-          </div>
-          <p class="section-sub">방문자들이 로그인 후 등록한 개인 사이트·도구·창작물 공간이에요.</p>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" id="sectionUploadBtn">＋ 내 사이트 업로드</button>
-      </div>
-      <div class="cards-grid" id="communityGrid"></div>
-
-      <div class="upload-cta-banner">
-        <div>
-          <h3>만든 사이트나 블로그, 포트폴리오가 있으신가요?</h3>
-          <p>구글 로그인(또는 데모 로그인) 한 번으로 누구나 간편하게 커뮤니티 섹션에 소개할 수 있어요.</p>
-        </div>
-        <button type="button" class="btn btn-primary" id="bannerUploadBtn">지금 사이트 공유하기 ↗</button>
-      </div>
-    </section>
+    <div class="grid" id="cardsGrid"></div>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <p id="footerText" style="margin:0;">© 2026 My Creative Hub · Built for GitHub Pages</p>
-    </div>
+  <footer>
+    <div class="container" id="footerText">© 2026 My Web Hub · GitHub Pages 정적 포트폴리오</div>
   </footer>
 
-  <!-- Floating Admin Bottom Toolbar -->
-  <nav class="admin-toolbar" id="adminToolbar" aria-label="관리자 편집 도구">
-    <span class="admin-tb-label">🛠️ ADMIN</span>
-    <button type="button" class="admin-tb-btn" id="tbAddOfficial">＋ 새 공식 사이트 추가</button>
-    <button type="button" class="admin-tb-btn" id="tbCategories">카테고리 관리</button>
-    <button type="button" class="admin-tb-btn" id="tbEditSiteInfo">히어로·기본 정보 수정</button>
-    <button type="button" class="admin-tb-btn" id="tbSaveLocal">브라우저 저장</button>
-    <button type="button" class="admin-tb-btn highlight" id="tbDownloadHtml">수정된 index.html 다운로드</button>
-    <button type="button" class="admin-tb-btn" id="tbReset">초기값 복원</button>
-    <button type="button" class="admin-tb-btn exit" id="tbExitAdmin">편집 종료</button>
-  </nav>
-
-  <!-- Modal 1: Admin Password Modal -->
-  <div class="modal-backdrop" id="passwordModal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
-    <div class="modal modal-sm" id="passwordModalCard">
-      <div class="modal-header">
-        <h3 class="modal-title" id="passwordModalTitle">🔒 관리자 인증</h3>
-        <button type="button" class="modal-close" data-close-modal="passwordModal" aria-label="닫기">✕</button>
-      </div>
-      <form id="passwordForm">
-        <div class="modal-body">
-          <div class="form-field">
-            <label class="form-label" for="adminPasswordInput">비밀번호를 입력하세요</label>
-            <input type="password" id="adminPasswordInput" class="form-input" placeholder="관리자 비밀번호" autocomplete="off" />
-            <div class="form-error" id="passwordError"></div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" data-close-modal="passwordModal">취소</button>
-          <button type="submit" class="btn btn-primary">확인</button>
-        </div>
-      </form>
-    </div>
+  <!-- Floating Admin Toolbar -->
+  <div class="admin-bar">
+    <span class="admin-bar-label">🔓 관리자 모드</span>
+    <button class="btn btn-primary btn-sm" type="button" onclick="openSiteEditor('official', -1)">+ 공식 사이트 추가</button>
+    <button class="btn btn-sm" type="button" onclick="openCatManager()">카테고리 관리</button>
+    <button class="btn btn-sm" type="button" onclick="openBasicEditor()">기본 정보 수정</button>
+    <button class="btn btn-sm" type="button" onclick="saveData(true)">브라우저 저장</button>
+    <button class="btn btn-primary btn-sm" type="button" onclick="downloadUpdatedHtml()">⬇ 수정된 index.html 다운로드</button>
+    <button class="btn btn-danger btn-sm" type="button" onclick="resetData()">초기화</button>
+    <button class="btn btn-sm" type="button" onclick="exitAdmin()">종료</button>
   </div>
 
-  <!-- Modal 2: Login Modal (Firebase Google Auth or Demo Google Login) -->
-  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h3 class="modal-title" id="loginModalTitle">로그인</h3>
-        <button type="button" class="modal-close" data-close-modal="loginModal" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body" id="loginModalBody">
-        <div class="demo-note" id="loginModeNote">
-          <strong>데모 구글 로그인 모드</strong><br />
-          아직 Firebase 키가 입력되지 않아 브라우저 저장소(localStorage) 기반 데모 로그인으로 실행됩니다.
+  <!-- Password Modal -->
+  <div class="modal-bg" id="pwModal">
+    <div class="modal" id="pwBox">
+      <h3>관리자 암호 입력</h3>
+      <div class="fields">
+        <div class="field">
+          <label>암호를 입력하면 모든 링크·카드·카테고리를 수정할 수 있어.</label>
+          <input id="pwInput" type="password" placeholder="암호 입력" autocomplete="off" />
         </div>
-
-        <button type="button" class="google-login-btn" id="firebaseGoogleSignInBtn" style="display:none;">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          <span>Google 계정으로 계속하기</span>
-        </button>
-
-        <form id="demoLoginForm" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="form-field">
-            <label class="form-label">빠른 테스트 계정 선택</label>
-            <div class="preset-accounts">
-              <button type="button" class="preset-account-btn" data-name="민수" data-email="minsu.dev@gmail.com">민수 (개발자)</button>
-              <button type="button" class="preset-account-btn" data-name="지윤" data-email="jiyoon.art@gmail.com">지윤 (디자이너)</button>
-              <button type="button" class="preset-account-btn" data-name="도현" data-email="dohyun.game@gmail.com">도현 (게이머)</button>
-            </div>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="demoNameInput">표시 이름 (닉네임)</label>
-            <input type="text" id="demoNameInput" class="form-input" placeholder="예: 김민수" required />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="demoEmailInput">이메일 (데모용)</label>
-            <input type="email" id="demoEmailInput" class="form-input" placeholder="예: hello@gmail.com" required />
-          </div>
-          <div class="form-error" id="loginError"></div>
-          <button type="submit" class="google-login-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-            </svg>
-            <span>데모 Google 로그인</span>
-          </button>
-        </form>
+        <div class="err" id="pwErr"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm" type="button" onclick="closeModal('pwModal')">취소</button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="checkPw()">확인</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 3: Account Info / Logout Modal -->
-  <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h3 class="modal-title" id="accountModalTitle">내 계정</h3>
-        <button type="button" class="modal-close" data-close-modal="accountModal" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="user-avatar" id="accountModalAvatar" style="width:46px;height:46px;font-size:1.1rem;">U</div>
-          <div>
-            <div style="font-weight:800;font-size:1rem;" id="accountModalName">-</div>
-            <div style="font-size:0.82rem;color:var(--text-muted);" id="accountModalEmail">-</div>
-          </div>
-        </div>
-        <div class="demo-note" id="accountModalMode">현재 데모 로그인 상태입니다.</div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" id="accountUploadShortcut">＋ 사이트 업로드</button>
-        <button type="button" class="btn btn-danger" id="logoutBtn">로그아웃</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 4: Site Add/Edit Modal (Used for Visitor Upload & Admin Official/Community Edit) -->
-  <div class="modal-backdrop" id="siteModal" role="dialog" aria-modal="true" aria-labelledby="siteModalTitle">
+  <!-- Demo Google Login Modal -->
+  <div class="modal-bg" id="loginModal">
     <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title" id="siteModalTitle">내 사이트 업로드</h3>
-        <button type="button" class="modal-close" data-close-modal="siteModal" aria-label="닫기">✕</button>
+      <h3>Google 로그인 (데모 모드)</h3>
+      <div class="fields">
+        <p style="font-size:0.82rem; color:var(--muted);">
+          현재는 GitHub Pages 정적 환경이라 데모 로그인으로 동작해요. 나중에 코드 맨 위 <strong>FIREBASE_CONFIG</strong>에 무료 Firebase 키를 넣으면 실제 Google 로그인과 공유 DB로 연결할 수 있어요.
+        </p>
+        <div class="field"><label>표시 이름</label><input id="lgName" type="text" placeholder="예: 은서" /></div>
+        <div class="field"><label>이메일</label><input id="lgEmail" type="email" placeholder="예: example@gmail.com" /></div>
       </div>
-      <form id="siteForm">
-        <div class="modal-body">
-          <div class="form-field">
-            <label class="form-label" for="siteTitleInput">사이트 이름 *</label>
-            <input type="text" id="siteTitleInput" class="form-input" placeholder="예: 나만의 미니 게임 아카이브" required />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="siteUrlInput">사이트 URL *</label>
-            <input type="url" id="siteUrlInput" class="form-input" placeholder="https://username.github.io/project/" required />
-            <span class="form-hint">보안을 위해 <code>https://</code>로 시작하는 주소를 입력해 주세요.</span>
-          </div>
-          <div class="form-row-2">
-            <div class="form-field">
-              <label class="form-label" for="siteCategorySelect">카테고리 *</label>
-              <select id="siteCategorySelect" class="form-select"></select>
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="siteCreatorInput">제작자</label>
-              <input type="text" id="siteCreatorInput" class="form-input" placeholder="제작자 이름" />
-            </div>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="siteDescInput">한 줄 소개 *</label>
-            <textarea id="siteDescInput" class="form-textarea" placeholder="사이트의 핵심 기능이나 특징을 간단히 소개해 주세요." required></textarea>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="siteTagsInput">태그 (쉼표로 구분)</label>
-            <input type="text" id="siteTagsInput" class="form-input" placeholder="예: 디자인, 유틸리티, 무료" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">대표 이모지</label>
-            <div class="picker-grid" id="emojiPicker"></div>
-          </div>
-          <div class="form-field">
-            <label class="form-label">썸네일 그라데이션</label>
-            <div class="picker-grid" id="gradientPicker"></div>
-          </div>
-          <div class="form-error" id="siteFormError"></div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" data-close-modal="siteModal">취소</button>
-          <button type="submit" class="btn btn-primary" id="siteFormSubmitBtn">등록하기</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 5: Category Manager Modal -->
-  <div class="modal-backdrop" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h3 class="modal-title" id="categoryModalTitle">카테고리 관리</h3>
-        <button type="button" class="modal-close" data-close-modal="categoryModal" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="add-cat-row">
-          <input type="text" id="newCategoryInput" class="form-input" placeholder="새 카테고리 이름 (예: 음악/영상)" />
-          <button type="button" class="btn btn-primary btn-sm" id="addCategoryBtn">추가</button>
-        </div>
-        <div class="form-error" id="categoryError"></div>
-        <div class="cat-list" id="categoryManageList"></div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="categoryModal">완료</button>
+      <div class="modal-foot">
+        <button class="btn btn-sm" type="button" onclick="closeModal('loginModal')">취소</button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="doDemoLogin()">로그인</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 6: Hero & Site Info Edit Modal -->
-  <div class="modal-backdrop" id="siteInfoModal" role="dialog" aria-modal="true" aria-labelledby="siteInfoModalTitle">
+  <!-- Generic Edit / Upload Modal -->
+  <div class="modal-bg" id="editModal">
     <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title" id="siteInfoModalTitle">히어로 · 기본 정보 수정</h3>
-        <button type="button" class="modal-close" data-close-modal="siteInfoModal" aria-label="닫기">✕</button>
-      </div>
-      <form id="siteInfoForm">
-        <div class="modal-body">
-          <div class="form-field">
-            <label class="form-label" for="infoBrandName">상단 브랜드명</label>
-            <input type="text" id="infoBrandName" class="form-input" />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="infoEyebrow">히어로 상단 배지 문구</label>
-            <input type="text" id="infoEyebrow" class="form-input" />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="infoTitleSuffix">히어로 타이틀 뒷문구 (<code>Welcome</code> 뒤에 표시)</label>
-            <input type="text" id="infoTitleSuffix" class="form-input" placeholder="예:  to My Hub" />
-            <span class="form-hint">숨겨진 관리자 트리거 <strong>W</strong>를 유지하기 위해 <code>Welcome</code> 단어는 자동으로 고정됩니다.</span>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="infoSubtitle">히어로 소개글</label>
-            <textarea id="infoSubtitle" class="form-textarea"></textarea>
-          </div>
-          <div class="form-row-2">
-            <div class="form-field">
-              <label class="form-label" for="infoOwnerName">운영자 이름</label>
-              <input type="text" id="infoOwnerName" class="form-input" />
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="infoFooter">푸터 문구</label>
-              <input type="text" id="infoFooter" class="form-input" />
-            </div>
-          </div>
-          <label class="toggle-row">
-            <span>상단 Firebase 데모 모드 안내 배너 표시</span>
-            <input type="checkbox" id="infoShowFirebaseNotice" />
-          </label>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" data-close-modal="siteInfoModal">취소</button>
-          <button type="submit" class="btn btn-primary">적용하기</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 7: Confirm Modal (Replaces native confirm()) -->
-  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h3 class="modal-title" id="confirmModalTitle">확인</h3>
-        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body">
-        <p id="confirmModalMessage" style="margin:0;color:var(--text-secondary);font-size:0.92rem;word-break:keep-all;"></p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" data-close-modal="confirmModal">취소</button>
-        <button type="button" class="btn btn-danger" id="confirmModalOkBtn">확인</button>
+      <h3 id="editTitle">수정</h3>
+      <div class="fields" id="editFields"></div>
+      <div class="modal-foot">
+        <button class="btn btn-danger btn-sm" id="editDelBtn" type="button" style="margin-right:auto; display:none;">삭제</button>
+        <button class="btn btn-sm" type="button" onclick="closeModal('editModal')">취소</button>
+        <button class="btn btn-primary btn-sm" id="editSaveBtn" type="button">저장</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 8: Firebase Integration Guide Modal -->
-  <div class="modal-backdrop" id="firebaseGuideModal" role="dialog" aria-modal="true" aria-labelledby="firebaseGuideTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title" id="firebaseGuideTitle">🔥 Firebase Google 로그인 &amp; DB 연동 방법</h3>
-        <button type="button" class="modal-close" data-close-modal="firebaseGuideModal" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body" style="font-size:0.86rem;color:var(--text-secondary);line-height:1.6;">
-        <p style="margin:0;">GitHub Pages는 정적 호스팅이므로, 실제 다중 사용자 Google 로그인과 실시간 방문자 사이트 공유를 켜려면 무료 Firebase 프로젝트 키만 넣어주시면 됩니다.</p>
-        <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-          <li>Firebase 콘솔에서 새 프로젝트 생성 → <strong>웹 앱 추가</strong></li>
-          <li><strong>Authentication</strong> → 로그인 방법으로 <strong>Google</strong> 사용 설정</li>
-          <li><strong>Firestore Database</strong> 생성 (컬렉션명: <code>community_sites</code>)</li>
-          <li>이 파일(<code>index.html</code>)의 <code>&lt;script&gt;</code> 상단 <code>FIREBASE_CONFIG</code> 주석 영역에 발급받은 키 붙여넣기</li>
-          <li>GitHub Pages에 업로드하면 즉시 실제 Google 로그인 모드로 자동 전환됩니다!</li>
-        </ol>
-        <div class="demo-note" style="margin-top:4px;">
-          키를 넣기 전에도 <strong>데모 구글 로그인</strong>과 <code>localStorage</code>로 모든 업로드·좋아요·북마크·관리자 기능을 에러 없이 바로 테스트할 수 있어요.
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-primary" data-close-modal="firebaseGuideModal">알겠어요</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    /* =========================================================================
-     * [선택 사항] Firebase Google Auth + Firestore 연동 설정
-     * -------------------------------------------------------------------------
-     * GitHub Pages에서 실제 다중 사용자 Google 로그인 & 실시간 방문자 사이트 DB를
-     * 사용하려면 아래 apiKey, authDomain, projectId 등에 본인의 Firebase 키를
-     * 입력하세요. 값이 비어 있으면 자동으로 "데모 구글 로그인 + localStorage" 모드로
-     * 안전하게 동작합니다.
-     *
-     * 실제 연동 시 아래 <script type="module"> 예시처럼 Firebase SDK v10을
-     * 불러오거나 compat SDK를 추가한 뒤 window.FIREBASE_HOOKS에 연결할 수 있습니다.
-     * ========================================================================= */
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
+    // [선택] 실제 Google 로그인 + 전 사용자 공유 DB를 쓰려면 아래에 Firebase 설정을 입력하세요.
+    const FIREBASE_CONFIG = null;
 
-    const isFirebaseConfigured = Boolean(
-      FIREBASE_CONFIG.apiKey &&
-      FIREBASE_CONFIG.authDomain &&
-      FIREBASE_CONFIG.projectId
-    );
+    const ADMIN_PASSWORD = "허은서";
+    const STORAGE_KEY = "welcome_hub_data_v2";
+    const USER_KEY = "welcome_hub_user_v1";
+    const LIKES_KEY = "welcome_hub_likes_v1";
 
-    /*__DEFAULT_DATA_START__*/
+    /* DEFAULT_DATA_START */
     const DEFAULT_DATA = {
-      meta: {
-        brandName: "My Creative Hub",
-        ownerName: "허은서",
-        eyebrow: "링크 모음 & 포트폴리오 허브",
-        titleSuffix: " to My Hub",
-        subtitle: "직접 만든 웹 도구와 창작 프로젝트를 한곳에 모았어요. 방문자분들의 멋진 사이트도 자유롭게 공유해 주세요!",
-        footer: "© 2026 My Creative Hub · Built for GitHub Pages",
-        showFirebaseNotice: true
-      },
-      categories: [
-        "유틸리티/디자인",
-        "게임/커뮤니티",
-        "창작/아카이브",
-        "재미/테스트",
-        "기타"
-      ],
-      officialSites: [
+      dataVersion: 1,
+      brand: "My Web Hub",
+      heroSub: "내가 만든 웹사이트와 방문자들이 공유한 멋진 사이트를 카테고리별로 한곳에 모아뒀어요.",
+      footerText: "© 2026 My Web Hub · GitHub Pages 정적 포트폴리오",
+      categories: ["유틸리티/디자인", "게임/커뮤니티", "창작/아카이브", "재미/테스트", "기타"],
+      official: [
         {
-          id: "off-palette",
+          id: "off-1", emoji: "🎨", color: "#6366f1",
           title: "색상 조합·팔레트 생성기",
           url: "https://example.github.io/palette/",
           category: "유틸리티/디자인",
-          description: "조화로운 컬러 팔레트를 클릭 한 번으로 생성하고 HEX 코드를 바로 복사할 수 있는 디자인 도구입니다.",
-          tags: ["유틸리티", "디자인", "컬러", "팔레트"],
-          emoji: "🎨",
-          gradient: "linear-gradient(135deg, #6366f1 0%, #ec4899 100%)",
-          creator: "허은서",
-          likes: 18,
-          createdAt: "2026-12-01"
+          desc: "스페이스바로 5색 팔레트를 뽑고 HEX·CSS 변수를 한 번에 복사하는 도구.",
+          tags: ["팔레트", "디자인", "CSS"], creator: "운영자", likes: 0
         },
         {
-          id: "off-nickname",
+          id: "off-2", emoji: "✨", color: "#ec4899",
           title: "닉네임 랜덤 생성기",
           url: "https://example.github.io/nickname/",
           category: "재미/테스트",
-          description: "감성·게임·유쾌한 콘셉트별로 딱 맞는 한글·영문 닉네임을 순식간에 추천해 드려요.",
-          tags: ["재미", "유틸리티", "닉네임", "생성기"],
-          emoji: "✨",
-          gradient: "linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%)",
-          creator: "허은서",
-          likes: 24,
-          createdAt: "2026-12-03"
+          desc: "감성·판타지·귀염·시크·병맛 6가지 테마로 부캐 닉네임을 뽑아주는 사이트.",
+          tags: ["닉네임", "랜덤", "게임"], creator: "운영자", likes: 0
         },
         {
-          id: "off-rpg",
+          id: "off-3", emoji: "⚔️", color: "#f59e0b",
           title: "RPG 캐릭터 시트 생성기",
           url: "https://example.github.io/rpg-sheet/",
-          category: "게임/커뮤니티",
-          description: "능력치 배분, 직업, 배경 설정을 깔끔한 카드형 시트로 정리하고 저장하는 TRPG·창작 도구예요.",
-          tags: ["게임", "창작", "RPG", "캐릭터시트"],
-          emoji: "⚔️",
-          gradient: "linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)",
-          creator: "허은서",
-          likes: 31,
-          createdAt: "2026-12-06"
+          category: "창작/아카이브",
+          desc: "랜덤 이름, 6대 스탯 레이더 차트, 상징색까지 꾸며보는 캐릭터 시트 제작기.",
+          tags: ["RPG", "캐릭터", "TRPG"], creator: "운영자", likes: 0
         },
         {
-          id: "off-novel",
+          id: "off-4", emoji: "📖", color: "#8b5cf6",
           title: "자작 소설 세계관 위키",
           url: "https://example.github.io/world-wiki/",
           category: "창작/아카이브",
-          description: "등장인물, 국가, 사건 연표, 용어 사전을 체계적으로 기록해 둔 개인 세계관 아카이브입니다.",
-          tags: ["창작", "소설", "세계관", "아카이브"],
-          emoji: "📚",
-          gradient: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
-          creator: "허은서",
-          likes: 27,
-          createdAt: "2026-12-09"
+          desc: "내부 링크, 백링크, 연표, 관계도까지 지원하는 개인 설정 백과사전.",
+          tags: ["소설", "세계관", "위키"], creator: "운영자", likes: 0
         },
         {
-          id: "off-mc",
+          id: "off-5", emoji: "⛏️", color: "#10b981",
           title: "마인크래프트 크루 모집 페이지",
           url: "https://example.github.io/mc-crew/",
           category: "게임/커뮤니티",
-          description: "함께 건축하고 야생 서버를 즐길 크루 멤버를 모집하는 소개 및 지원 안내 페이지입니다.",
-          tags: ["게임", "커뮤니티", "마인크래프트", "크루"],
-          emoji: "⛏️",
-          gradient: "linear-gradient(135deg, #10b981 0%, #14b8a6 100%)",
-          creator: "허은서",
-          likes: 19,
-          createdAt: "2026-12-12"
+          desc: "포지션 안내, 지원서 초안 생성기, 관리자 수정 모드가 들어간 모집 페이지.",
+          tags: ["마인크래프트", "크루", "모집"], creator: "운영자", likes: 0
         }
       ],
-      communitySites: []
+      community: []
     };
-    /*__DEFAULT_DATA_END__*/
+    /* DEFAULT_DATA_END */
 
-    // Constants
-    const ADMIN_PASSWORD = "허은서";
-    const STORAGE_KEY = "my_hub_portfolio_state_v1";
-    const USER_STORAGE_KEY = "my_hub_demo_user_v1";
-    const THEME_STORAGE_KEY = "my_hub_theme_v1";
-    const REACTIONS_STORAGE_KEY = "my_hub_reactions_v1";
+    let data = loadData();
+    let currentUser = loadJson(USER_KEY, null);
+    let likedIds = loadJson(LIKES_KEY, []);
+    let activeTab = "all";
+    let activeCat = "전체";
+    let searchTerm = "";
+    let adminMode = false;
 
-    const EMOJI_OPTIONS = [
-      "🚀", "🎨", "✨", "⚔️", "📚", "⛏️", "🎮", "🧩",
-      "🛠️", "💡", "🌐", "🎧", "📷", "📝", "🧪", "🌈"
-    ];
+    function loadJson(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
 
-    const GRADIENT_OPTIONS = [
-      "linear-gradient(135deg, #6366f1 0%, #ec4899 100%)",
-      "linear-gradient(135deg, #0ea5e9 0%, #22d3ee 100%)",
-      "linear-gradient(135deg, #10b981 0%, #14b8a6 100%)",
-      "linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)",
-      "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
-      "linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)",
-      "linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)",
-      "linear-gradient(135deg, #334155 0%, #0f172a 100%)"
-    ];
-
-    // Safe localStorage helpers
-    function readStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
+    // 새로 다운로드해 올린 index.html의 DEFAULT_DATA.dataVersion이 더 높으면 최신 기본값으로 자동 갱신!
+    function loadData() {
+      const saved = loadJson(STORAGE_KEY, null);
+      if (saved && (saved.dataVersion || 0) >= (DEFAULT_DATA.dataVersion || 0)) {
+        return Object.assign(structuredClone(DEFAULT_DATA), saved);
       }
+      return structuredClone(DEFAULT_DATA);
     }
 
-    function writeStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function cloneDeep(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    // App State
-    let appData = loadInitialData();
-    let reactions = readStorage(REACTIONS_STORAGE_KEY, { liked: {}, bookmarked: {} });
-    let currentUser = readStorage(USER_STORAGE_KEY, null);
-    let isAdmin = false;
-    let activeTab = "all"; // all | official | community | bookmarked
-    let activeCategory = "전체";
-    let searchQuery = "";
-    let sortMode = "default";
-
-    // Site modal editing state
-    let siteModalContext = {
-      mode: "add",       // add | edit
-      source: "community", // official | community
-      editId: null,
-      emoji: EMOJI_OPTIONS[0],
-      gradient: GRADIENT_OPTIONS[0]
-    };
-
-    let confirmCallback = null;
-    let pendingUploadAfterLogin = false;
-
-    function loadInitialData() {
-      const saved = readStorage(STORAGE_KEY, null);
-      if (saved && saved.meta && Array.isArray(saved.categories) && Array.isArray(saved.officialSites)) {
-        return {
-          meta: Object.assign({}, cloneDeep(DEFAULT_DATA.meta), saved.meta),
-          categories: saved.categories.length ? saved.categories : cloneDeep(DEFAULT_DATA.categories),
-          officialSites: saved.officialSites,
-          communitySites: Array.isArray(saved.communitySites) ? saved.communitySites : []
-        };
-      }
-      return cloneDeep(DEFAULT_DATA);
-    }
-
-    function saveAppData(showNotice) {
-      const ok = writeStorage(STORAGE_KEY, appData);
-      if (showNotice) {
-        if (ok) {
-          showToast("브라우저에 변경사항을 저장했어요.", "success");
-        } else {
-          showToast("저장 공간 접근이 제한되어 임시로만 적용됩니다.", "error");
-        }
-      }
-    }
-
-    function saveReactions() {
-      writeStorage(REACTIONS_STORAGE_KEY, reactions);
-    }
-
-    // Helpers
-    function escapeHtml(str) {
-      return String(str == null ? "" : str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function saveData(showMsg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      if (showMsg) toast("브라우저에 저장됐어!");
     }
 
     function normalizeUrl(raw) {
       const trimmed = String(raw || "").trim();
-      if (!/^https:\/\/.+/i.test(trimmed)) return null;
-      try {
-        const u = new URL(trimmed);
-        return u.protocol === "https:" ? u.href : null;
-      } catch (e) {
-        return null;
+      if (!trimmed) return "";
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "https://" + trimmed.replace(/^\/+/, "");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[m]));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function render() {
+      document.title = `Welcome — ${data.brand}`;
+      document.getElementById("navBrand").textContent = data.brand;
+      document.getElementById("heroSub").textContent = data.heroSub;
+      document.getElementById("footerText").textContent = data.footerText;
+      document.getElementById("heroMeta").textContent =
+        `공식 사이트 ${data.official.length}개 · 커뮤니티 ${data.community.length}개`;
+
+      const loginBtn = document.getElementById("loginBtn");
+      loginBtn.textContent = currentUser ? `${currentUser.name} (로그아웃)` : "Google 로그인";
+
+      // Categories
+      const cats = ["전체", ...(data.categories || [])];
+      if (!cats.includes(activeCat)) activeCat = "전체";
+      document.getElementById("catRow").innerHTML = cats.map(c => `
+        <button class="chip ${c === activeCat ? "active" : ""}" type="button" onclick="setCat('${esc(c)}')">${esc(c)}</button>
+      `).join("");
+
+      // Filter items
+      const q = searchTerm.toLowerCase();
+      let items = [];
+      if (activeTab === "all" || activeTab === "official") {
+        items.push(...data.official.map((x, idx) => ({ ...x, _kind: "official", _idx: idx })));
       }
-    }
-
-    function todayISO() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function showToast(message, type = "") {
-      const stack = document.getElementById("toastStack");
-      const el = document.createElement("div");
-      el.className = "toast" + (type ? " " + type : "");
-      el.textContent = message;
-      stack.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transform = "translateX(14px)";
-        el.style.transition = "all 0.2s ease";
-        setTimeout(() => el.remove(), 220);
-      }, 2800);
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add("open");
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove("open");
-    }
-
-    function openConfirm(title, message, onConfirm, okText = "삭제") {
-      document.getElementById("confirmModalTitle").textContent = title;
-      document.getElementById("confirmModalMessage").textContent = message;
-      const okBtn = document.getElementById("confirmModalOkBtn");
-      okBtn.textContent = okText;
-      confirmCallback = onConfirm;
-      openModal("confirmModal");
-    }
-
-    // Theme Handling
-    function applyTheme(theme) {
-      const target = theme === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", target);
-      document.getElementById("themeIcon").textContent = target === "dark" ? "☀️" : "🌙";
-      writeStorage(THEME_STORAGE_KEY, target);
-    }
-
-    function initTheme() {
-      const saved = readStorage(THEME_STORAGE_KEY, null);
-      if (saved === "dark" || saved === "light") {
-        applyTheme(saved);
-      } else {
-        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        applyTheme(prefersDark ? "dark" : "light");
-      }
-    }
-
-    // Render Meta & Header
-    function renderMeta() {
-      const m = appData.meta;
-      document.getElementById("brandName").textContent = m.brandName || "My Creative Hub";
-      const firstChar = (m.brandName || "H").trim().charAt(0).toUpperCase() || "H";
-      document.getElementById("brandBadge").textContent = firstChar;
-      document.getElementById("heroEyebrowText").textContent = m.eyebrow || "";
-      document.getElementById("heroTitleSuffix").textContent = m.titleSuffix || "";
-      document.getElementById("heroSubtitle").textContent = m.subtitle || "";
-      document.getElementById("footerText").textContent = m.footer || "";
-
-      const banner = document.getElementById("firebaseBanner");
-      if (m.showFirebaseNotice) {
-        banner.style.display = "flex";
-        if (isFirebaseConfigured) {
-          banner.classList.add("connected");
-          document.getElementById("firebaseBannerIcon").textContent = "✅";
-          document.getElementById("firebaseBannerText").innerHTML = "<strong>Firebase 연결 설정됨</strong> — 실제 Google 로그인 및 Firestore 연동을 사용할 준비가 되었습니다.";
-        } else {
-          banner.classList.remove("connected");
-          document.getElementById("firebaseBannerIcon").textContent = "🧪";
-          document.getElementById("firebaseBannerText").innerHTML = "현재 <strong>데모 모드</strong>로 동작 중입니다. Firebase 키를 연결하면 실제 Google 로그인과 실시간 방문자 DB를 사용할 수 있어요.";
-        }
-      } else {
-        banner.style.display = "none";
+      if (activeTab === "all" || activeTab === "community") {
+        items.push(...data.community.map((x, idx) => ({ ...x, _kind: "community", _idx: idx })));
       }
 
-      document.title = `Welcome — ${m.brandName || "링크 모음 & 포트폴리오 허브"}`;
-    }
-
-    function renderAuthUI() {
-      const authBtn = document.getElementById("authBtn");
-      const userChip = document.getElementById("userChip");
-      if (currentUser) {
-        authBtn.style.display = "none";
-        userChip.style.display = "inline-flex";
-        document.getElementById("userAvatar").textContent = (currentUser.name || "U").trim().charAt(0).toUpperCase();
-        document.getElementById("userChipName").textContent = currentUser.name;
-      } else {
-        authBtn.style.display = "inline-flex";
-        userChip.style.display = "none";
-      }
-    }
-
-    // Filtering & Sorting
-    function getFilteredList(items) {
-      const q = searchQuery.trim().toLowerCase();
-      let list = items.filter((item) => {
-        if (activeCategory !== "전체" && item.category !== activeCategory) return false;
-        if (activeTab === "bookmarked" && !reactions.bookmarked[item.id]) return false;
+      items = items.filter(item => {
+        if (activeCat !== "전체" && item.category !== activeCat) return false;
         if (!q) return true;
-        const haystack = [
-          item.title,
-          item.description,
-          item.category,
-          item.creator,
-          (item.tags || []).join(" ")
-        ].join(" ").toLowerCase();
-        return haystack.includes(q);
+        const hay = `${item.title} ${item.desc} ${(item.tags || []).join(" ")} ${item.creator} ${item.url}`.toLowerCase();
+        return hay.includes(q);
       });
 
-      list = list.slice();
-      if (sortMode === "likes") {
-        list.sort((a, b) => getLikeCount(b) - getLikeCount(a));
-      } else if (sortMode === "newest") {
-        list.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-      } else if (sortMode === "name") {
-        list.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "ko"));
+      const grid = document.getElementById("cardsGrid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty">조건에 맞는 사이트가 없어. 검색어를 바꾸거나 새 사이트를 추가해봐!</div>`;
+        return;
       }
-      return list;
-    }
 
-    function getLikeCount(item) {
-      const base = Number(item.likes) || 0;
-      return base + (reactions.liked[item.id] ? 1 : 0);
-    }
-
-    // Render Category Pills
-    function renderCategoryPills() {
-      const container = document.getElementById("categoryPills");
-      const cats = ["전체", ...appData.categories];
-      if (!cats.includes(activeCategory)) activeCategory = "전체";
-
-      container.innerHTML = cats.map((cat) => {
-        const cls = cat === activeCategory ? "pill-btn active" : "pill-btn";
-        return `<button type="button" class="${cls}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      grid.innerHTML = items.map(item => {
+        const href = normalizeUrl(item.url);
+        const liked = likedIds.includes(item.id);
+        const bg = item.color || "#6366f1";
+        return `
+          <article class="card">
+            <div class="thumb" style="background: linear-gradient(135deg, ${esc(bg)}, #0f172a);">
+              <span class="thumb-emoji">${esc(item.emoji || "🌐")}</span>
+              <span class="badge ${item._kind === "community" ? "community" : ""}">
+                ${item._kind === "community" ? "커뮤니티" : "공식"}
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${esc(item.category || "기타")}</div>
+              <div class="card-title">
+                <a href="${esc(href)}" target="_blank" rel="noopener">${esc(item.title)}</a>
+              </div>
+              <p class="card-desc">${esc(item.desc || "")}</p>
+              <div class="url-chip" title="${esc(href)}">🔗 ${esc(href || "링크 미설정")}</div>
+              <div class="tags">${(item.tags || []).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>
+              <div class="card-foot">
+                <span class="creator">by ${esc(item.creator || "익명")}</span>
+                <div class="card-actions">
+                  <button class="like-btn ${liked ? "liked" : ""}" type="button" onclick="toggleLike('${item._kind}', ${item._idx})">
+                    ${liked ? "❤️" : "🤍"} ${item.likes || 0}
+                  </button>
+                  <button class="btn btn-sm admin-only" type="button" onclick="openSiteEditor('${item._kind}', ${item._idx})">✏️ 수정</button>
+                  <a class="btn btn-primary btn-sm" href="${esc(href)}" target="_blank" rel="noopener">방문하기 ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
       }).join("");
     }
 
-    // Build Card HTML
-    function buildCardHTML(item, source) {
-      const isLiked = Boolean(reactions.liked[item.id]);
-      const isBookmarked = Boolean(reactions.bookmarked[item.id]);
-      const likeCount = getLikeCount(item);
-      const sourceLabel = source === "official" ? "공식" : "커뮤니티";
-      const safeUrl = normalizeUrl(item.url) || "https://example.github.io/";
-      const tagsHtml = (item.tags || []).map((t) =>
-        `<span class="tag-chip" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`
-      ).join("");
+    function setCat(cat) { activeCat = cat; render(); }
 
-      return `
-        <article class="site-card" data-id="${escapeHtml(item.id)}" data-source="${source}">
-          <div class="card-thumb" style="background:${escapeHtml(item.gradient || GRADIENT_OPTIONS[0])};">
-            <div class="card-emoji-box">${escapeHtml(item.emoji || "🚀")}</div>
-            <div class="card-badges-top">
-              <span class="badge-category">${escapeHtml(item.category || "기타")}</span>
-              <span class="badge-source">${sourceLabel}</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">${escapeHtml(item.title)}</h3>
-            <p class="card-desc">${escapeHtml(item.description)}</p>
-            <div class="card-meta-creator">
-              <span>👤 ${escapeHtml(item.creator || "익명")}</span>
-              <span>·</span>
-              <span>${escapeHtml(item.createdAt || "")}</span>
-            </div>
-            <div class="card-tags">${tagsHtml}</div>
-            <div class="card-footer">
-              <div class="card-reactions">
-                <button type="button" class="react-btn ${isLiked ? "liked" : ""}" data-action="like" data-id="${escapeHtml(item.id)}" title="좋아요">
-                  <span>${isLiked ? "♥" : "♡"}</span>
-                  <span>${likeCount}</span>
-                </button>
-                <button type="button" class="react-btn ${isBookmarked ? "bookmarked" : ""}" data-action="bookmark" data-id="${escapeHtml(item.id)}" title="북마크">
-                  <span>${isBookmarked ? "★" : "☆"}</span>
-                </button>
-              </div>
-              <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="visit-btn">방문하기 ↗</a>
-            </div>
-          </div>
-          <div class="admin-card-actions">
-            <button type="button" class="btn btn-secondary btn-sm" data-action="edit" data-id="${escapeHtml(item.id)}" data-source="${source}">수정</button>
-            <button type="button" class="btn btn-danger btn-sm" data-action="delete" data-id="${escapeHtml(item.id)}" data-source="${source}">삭제</button>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderStatsAndTabs() {
-      const offCount = appData.officialSites.length;
-      const comCount = appData.communitySites.length;
-      const allItems = [...appData.officialSites, ...appData.communitySites];
-      const totalLikes = allItems.reduce((sum, item) => sum + getLikeCount(item), 0);
-      const totalBookmarks = allItems.filter((item) => reactions.bookmarked[item.id]).length;
-
-      document.getElementById("statOfficial").textContent = offCount;
-      document.getElementById("statCommunity").textContent = comCount;
-      document.getElementById("statLikes").textContent = totalLikes;
-      document.getElementById("statBookmarks").textContent = totalBookmarks;
-
-      document.getElementById("tabCountAll").textContent = offCount + comCount;
-      document.getElementById("tabCountOfficial").textContent = offCount;
-      document.getElementById("tabCountCommunity").textContent = comCount;
-      document.getElementById("tabCountBookmarked").textContent = totalBookmarks;
-
-      document.querySelectorAll("#sourceTabs .tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === activeTab);
-      });
-    }
-
-    function renderGrids() {
-      const officialSection = document.getElementById("officialSection");
-      const communitySection = document.getElementById("communitySection");
-      const officialGrid = document.getElementById("officialGrid");
-      const communityGrid = document.getElementById("communityGrid");
-
-      const showOfficial = activeTab === "all" || activeTab === "official" || activeTab === "bookmarked";
-      const showCommunity = activeTab === "all" || activeTab === "community" || activeTab === "bookmarked";
-
-      officialSection.style.display = showOfficial ? "block" : "none";
-      communitySection.style.display = showCommunity ? "block" : "none";
-
-      if (showOfficial) {
-        const list = getFilteredList(appData.officialSites);
-        if (list.length) {
-          officialGrid.innerHTML = list.map((item) => buildCardHTML(item, "official")).join("");
-        } else {
-          officialGrid.innerHTML = `
-            <div class="empty-state">
-              <div class="empty-state-emoji">${activeTab === "bookmarked" ? "⭐" : "🔎"}</div>
-              <h3>${activeTab === "bookmarked" ? "북마크한 공식 사이트가 없어요" : "조건에 맞는 공식 사이트가 없어요"}</h3>
-              <p>${activeTab === "bookmarked" ? "마음에 드는 카드의 별(☆)을 눌러 모아보세요." : "다른 검색어나 카테고리를 선택해 보세요."}</p>
-            </div>
-          `;
-        }
-      }
-
-      if (showCommunity) {
-        const list = getFilteredList(appData.communitySites);
-        if (list.length) {
-          communityGrid.innerHTML = list.map((item) => buildCardHTML(item, "community")).join("");
-        } else {
-          const isZeroTotal = appData.communitySites.length === 0;
-          communityGrid.innerHTML = `
-            <div class="empty-state">
-              <div class="empty-state-emoji">${isZeroTotal ? "🌱" : activeTab === "bookmarked" ? "⭐" : "🔎"}</div>
-              <h3>${isZeroTotal ? "아직 등록된 커뮤니티 사이트가 없어요" : activeTab === "bookmarked" ? "북마크한 커뮤니티 사이트가 없어요" : "검색 결과가 없어요"}</h3>
-              <p>${isZeroTotal ? "첫 번째 주인공이 되어 여러분의 사이트나 프로젝트를 공유해 보세요!" : "필터를 초기화하거나 새 사이트를 등록해 보세요."}</p>
-              ${isZeroTotal ? `<button type="button" class="btn btn-primary" data-trigger-upload="true">＋ 첫 사이트 업로드하기</button>` : ""}
-            </div>
-          `;
-        }
-      }
-    }
-
-    function renderAll() {
-      renderMeta();
-      renderAuthUI();
-      renderCategoryPills();
-      renderStatsAndTabs();
-      renderGrids();
-    }
-
-    // Upload / Login Flow
-    function handleUploadClick() {
-      if (!currentUser) {
-        pendingUploadAfterLogin = true;
-        openLoginModal();
-        return;
-      }
-      openSiteModal({ mode: "add", source: "community" });
-    }
-
-    function openLoginModal() {
-      const fbBtn = document.getElementById("firebaseGoogleSignInBtn");
-      const demoForm = document.getElementById("demoLoginForm");
-      const note = document.getElementById("loginModeNote");
-      document.getElementById("loginError").textContent = "";
-
-      if (isFirebaseConfigured) {
-        note.innerHTML = "<strong>Firebase Google 로그인</strong><br />Google 계정으로 안전하게 로그인한 뒤 사이트를 업로드할 수 있습니다.";
-        fbBtn.style.display = "inline-flex";
-        demoForm.style.display = "none";
+    function toggleLike(kind, idx) {
+      const list = kind === "official" ? data.official : data.community;
+      const item = list[idx];
+      if (!item) return;
+      const pos = likedIds.indexOf(item.id);
+      if (pos >= 0) {
+        likedIds.splice(pos, 1);
+        item.likes = Math.max(0, (item.likes || 1) - 1);
       } else {
-        note.innerHTML = "<strong>데모 구글 로그인 모드</strong><br />Firebase 키가 아직 설정되지 않아 <code>localStorage</code> 기반 데모 로그인으로 동작합니다.";
-        fbBtn.style.display = "none";
-        demoForm.style.display = "flex";
+        likedIds.push(item.id);
+        item.likes = (item.likes || 0) + 1;
       }
-      openModal("loginModal");
+      localStorage.setItem(LIKES_KEY, JSON.stringify(likedIds));
+      saveData(false);
+      render();
     }
 
-    function openAccountModal() {
-      if (!currentUser) return;
-      document.getElementById("accountModalAvatar").textContent = (currentUser.name || "U").trim().charAt(0).toUpperCase();
-      document.getElementById("accountModalName").textContent = currentUser.name;
-      document.getElementById("accountModalEmail").textContent = currentUser.email;
-      document.getElementById("accountModalMode").textContent = isFirebaseConfigured
-        ? "Firebase Google 계정으로 로그인되어 있습니다."
-        : "현재 데모 로그인 상태입니다. (브라우저에 임시 저장)";
-      openModal("accountModal");
-    }
-
-    // Site Add/Edit Modal
-    function renderPickers() {
-      const emojiWrap = document.getElementById("emojiPicker");
-      emojiWrap.innerHTML = EMOJI_OPTIONS.map((em) =>
-        `<button type="button" class="emoji-opt ${em === siteModalContext.emoji ? "selected" : ""}" data-emoji="${em}">${em}</button>`
-      ).join("");
-
-      const gradWrap = document.getElementById("gradientPicker");
-      gradWrap.innerHTML = GRADIENT_OPTIONS.map((g) =>
-        `<button type="button" class="grad-opt ${g === siteModalContext.gradient ? "selected" : ""}" style="background:${g};" data-gradient="${g}" aria-label="배경 색상 선택"></button>`
-      ).join("");
-    }
-
-    function openSiteModal({ mode, source, item = null }) {
-      siteModalContext = {
-        mode,
-        source,
-        editId: item ? item.id : null,
-        emoji: item ? (item.emoji || EMOJI_OPTIONS[0]) : (source === "official" ? "🚀" : "🌐"),
-        gradient: item ? (item.gradient || GRADIENT_OPTIONS[0]) : GRADIENT_OPTIONS[0]
-      };
-
-      const titleMap = {
-        "add-official": "새 공식 사이트 추가",
-        "edit-official": "공식 사이트 수정",
-        "add-community": "내 사이트 업로드",
-        "edit-community": "커뮤니티 사이트 수정"
-      };
-      document.getElementById("siteModalTitle").textContent = titleMap[`${mode}-${source}`] || "사이트 등록";
-      document.getElementById("siteFormSubmitBtn").textContent = mode === "edit" ? "수정 저장" : "등록하기";
-      document.getElementById("siteFormError").textContent = "";
-
-      const catSelect = document.getElementById("siteCategorySelect");
-      catSelect.innerHTML = appData.categories.map((c) =>
-        `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`
-      ).join("");
-
-      if (item) {
-        document.getElementById("siteTitleInput").value = item.title || "";
-        document.getElementById("siteUrlInput").value = item.url || "";
-        catSelect.value = appData.categories.includes(item.category) ? item.category : appData.categories[0];
-        document.getElementById("siteCreatorInput").value = item.creator || "";
-        document.getElementById("siteDescInput").value = item.description || "";
-        document.getElementById("siteTagsInput").value = (item.tags || []).join(", ");
-      } else {
-        document.getElementById("siteTitleInput").value = "";
-        document.getElementById("siteUrlInput").value = "";
-        catSelect.value = appData.categories[0] || "기타";
-        document.getElementById("siteCreatorInput").value = source === "official"
-          ? (appData.meta.ownerName || "허은서")
-          : (currentUser ? currentUser.name : "");
-        document.getElementById("siteDescInput").value = "";
-        document.getElementById("siteTagsInput").value = "";
-      }
-
-      document.getElementById("siteCreatorInput").readOnly = (source === "community" && mode === "add" && Boolean(currentUser));
-      renderPickers();
-      openModal("siteModal");
-    }
-
-    // Category Manager
-    function renderCategoryManager() {
-      const listEl = document.getElementById("categoryManageList");
-      document.getElementById("categoryError").textContent = "";
-      listEl.innerHTML = appData.categories.map((cat) => `
-        <div class="cat-row">
-          <span>${escapeHtml(cat)}</span>
-          <button type="button" class="btn btn-danger btn-sm" data-delete-cat="${escapeHtml(cat)}" ${appData.categories.length <= 1 ? "disabled" : ""}>삭제</button>
-        </div>
-      `).join("");
-    }
-
-    // Site Info Modal
-    function openSiteInfoModal() {
-      const m = appData.meta;
-      document.getElementById("infoBrandName").value = m.brandName || "";
-      document.getElementById("infoEyebrow").value = m.eyebrow || "";
-      document.getElementById("infoTitleSuffix").value = m.titleSuffix || "";
-      document.getElementById("infoSubtitle").value = m.subtitle || "";
-      document.getElementById("infoOwnerName").value = m.ownerName || "";
-      document.getElementById("infoFooter").value = m.footer || "";
-      document.getElementById("infoShowFirebaseNotice").checked = Boolean(m.showFirebaseNotice);
-      openModal("siteInfoModal");
-    }
-
-    // Admin Mode
-    function setAdminMode(enabled) {
-      isAdmin = enabled;
-      document.body.classList.toggle("admin-mode", enabled);
-      if (enabled) {
-        showToast("관리자 편집 모드가 열렸어요!", "success");
-      } else {
-        showToast("편집 모드를 종료했어요.");
-      }
-    }
-
-    // Download Modified index.html with baked DEFAULT_DATA
-    function downloadUpdatedHtml() {
-      const clone = document.documentElement.cloneNode(true);
-      // Clean transient states before exporting
-      const cloneBody = clone.querySelector("body");
-      if (cloneBody) cloneBody.classList.remove("admin-mode");
-      clone.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
-      const toastStack = clone.querySelector("#toastStack");
-      if (toastStack) toastStack.innerHTML = "";
-
-      let htmlString = "<!DOCTYPE html>\n" + clone.outerHTML;
-      const serialized = JSON.stringify(appData, null, 6).replace(/<\/script>/gi, "<\\/script>");
-      const replacement = `/*__DEFAULT_DATA_START__*/\n    const DEFAULT_DATA = ${serialized};\n    /*__DEFAULT_DATA_END__*/`;
-      const pattern = /\/\*__DEFAULT_DATA_START__\*\/[\s\S]*?\/\*__DEFAULT_DATA_END__\*\//;
-
-      if (!pattern.test(htmlString)) {
-        showToast("데이터 마커를 찾지 못해 다운로드에 실패했어요.", "error");
-        return;
-      }
-
-      htmlString = htmlString.replace(pattern, () => replacement);
-      const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast("수정된 index.html 파일을 다운로드했어요!", "success");
-    }
-
-    // Event Bindings
-    function bindEvents() {
-      // Theme
-      document.getElementById("themeToggleBtn").addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme");
-        applyTheme(cur === "dark" ? "light" : "dark");
-      });
-
-      // Hidden Admin Trigger on "W"
-      document.getElementById("adminTrigger").addEventListener("click", (e) => {
-        e.preventDefault();
-        if (isAdmin) {
-          showToast("이미 관리자 편집 모드가 활성화되어 있어요.");
-          return;
-        }
-        document.getElementById("adminPasswordInput").value = "";
-        document.getElementById("passwordError").textContent = "";
-        openModal("passwordModal");
-        setTimeout(() => document.getElementById("adminPasswordInput").focus(), 80);
-      });
-
-      // Password Modal Submit
-      document.getElementById("passwordForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = document.getElementById("adminPasswordInput");
-        const err = document.getElementById("passwordError");
-        const card = document.getElementById("passwordModalCard");
-        if (input.value.trim() === ADMIN_PASSWORD) {
-          closeModal("passwordModal");
-          setAdminMode(true);
-        } else {
-          err.textContent = "비밀번호가 올바르지 않습니다. 다시 확인해 주세요.";
-          card.classList.remove("shake");
-          void card.offsetWidth;
-          card.classList.add("shake");
-          input.select();
-        }
-      });
-
-      // Upload CTA Buttons
-      ["headerUploadBtn", "heroUploadBtn", "sectionUploadBtn", "bannerUploadBtn"].forEach((id) => {
-        document.getElementById(id).addEventListener("click", handleUploadClick);
-      });
-
-      // Firebase guide
-      document.getElementById("firebaseGuideBtn").addEventListener("click", () => openModal("firebaseGuideModal"));
-
-      // Auth buttons
-      document.getElementById("authBtn").addEventListener("click", () => {
-        pendingUploadAfterLogin = false;
-        openLoginModal();
-      });
-      document.getElementById("userChip").addEventListener("click", openAccountModal);
-
-      document.getElementById("accountUploadShortcut").addEventListener("click", () => {
-        closeModal("accountModal");
-        openSiteModal({ mode: "add", source: "community" });
-      });
-
-      document.getElementById("logoutBtn").addEventListener("click", () => {
-        currentUser = null;
-        writeStorage(USER_STORAGE_KEY, null);
-        closeModal("accountModal");
-        renderAuthUI();
-        showToast("로그아웃되었습니다.");
-      });
-
-      // Preset Demo Accounts
-      document.querySelectorAll(".preset-account-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("demoNameInput").value = btn.dataset.name;
-          document.getElementById("demoEmailInput").value = btn.dataset.email;
-        });
-      });
-
-      // Demo Login Submit
-      document.getElementById("demoLoginForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("demoNameInput").value.trim();
-        const email = document.getElementById("demoEmailInput").value.trim();
-        const err = document.getElementById("loginError");
-        if (!name || !email || !email.includes("@")) {
-          err.textContent = "이름과 올바른 이메일 형식을 입력해 주세요.";
-          return;
-        }
-        currentUser = { name, email, provider: "demo" };
-        writeStorage(USER_STORAGE_KEY, currentUser);
-        closeModal("loginModal");
-        renderAuthUI();
-        showToast(`${name}님, 환영합니다! (데모 로그인)`, "success");
-        if (pendingUploadAfterLogin) {
-          pendingUploadAfterLogin = false;
-          openSiteModal({ mode: "add", source: "community" });
-        }
-      });
-
-      // Real Firebase button hook
-      document.getElementById("firebaseGoogleSignInBtn").addEventListener("click", () => {
-        if (window.FIREBASE_HOOKS && typeof window.FIREBASE_HOOKS.signInWithGoogle === "function") {
-          window.FIREBASE_HOOKS.signInWithGoogle();
-        } else {
-          showToast("Firebase SDK 스크립트를 연결한 뒤 다시 시도해 주세요.", "error");
-        }
-      });
-
-      // Tabs
-      document.getElementById("sourceTabs").addEventListener("click", (e) => {
-        const btn = e.target.closest(".tab-btn");
-        if (!btn) return;
+    // Tabs & Search & Theme
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
         activeTab = btn.dataset.tab;
-        renderStatsAndTabs();
-        renderGrids();
+        render();
       });
+    });
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      render();
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    });
 
-      // Search & Sort
-      const searchInput = document.getElementById("searchInput");
-      const searchClearBtn = document.getElementById("searchClearBtn");
-      searchInput.addEventListener("input", () => {
-        searchQuery = searchInput.value;
-        searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
-        renderGrids();
-      });
-      searchClearBtn.addEventListener("click", () => {
-        searchInput.value = "";
-        searchQuery = "";
-        searchClearBtn.classList.remove("visible");
-        renderGrids();
-        searchInput.focus();
-      });
-      document.getElementById("sortSelect").addEventListener("change", (e) => {
-        sortMode = e.target.value;
-        renderGrids();
-      });
+    // Demo Google Login
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      if (currentUser) {
+        currentUser = null;
+        localStorage.removeItem(USER_KEY);
+        render();
+        toast("로그아웃됐어.");
+      } else {
+        document.getElementById("loginModal").classList.add("show");
+      }
+    });
+    function doDemoLogin() {
+      const name = document.getElementById("lgName").value.trim() || "방문자";
+      const email = document.getElementById("lgEmail").value.trim() || "demo@gmail.com";
+      currentUser = { name, email };
+      localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+      closeModal("loginModal");
+      render();
+      toast(`${name}님 로그인 완료!`);
+    }
 
-      // Category Pills
-      document.getElementById("categoryPills").addEventListener("click", (e) => {
-        const btn = e.target.closest(".pill-btn");
-        if (!btn) return;
-        activeCategory = btn.dataset.category;
-        renderCategoryPills();
-        renderGrids();
-      });
+    document.getElementById("uploadOpenBtn").addEventListener("click", () => {
+      if (!currentUser) {
+        document.getElementById("loginModal").classList.add("show");
+        toast("먼저 로그인해야 사이트를 올릴 수 있어!");
+        return;
+      }
+      openSiteEditor("community", -1, true);
+    });
 
-      // Card Delegation (Like, Bookmark, Tag Search, Admin Edit/Delete, Empty Upload CTA)
-      document.querySelector("main").addEventListener("click", (e) => {
-        const uploadTrigger = e.target.closest("[data-trigger-upload]");
-        if (uploadTrigger) {
-          handleUploadClick();
-          return;
+    // Admin Trigger on W in Welcome
+    document.getElementById("adminTrigger").addEventListener("click", () => {
+      if (adminMode) { toast("이미 관리자 모드야!"); return; }
+      document.getElementById("pwInput").value = "";
+      document.getElementById("pwErr").textContent = "";
+      document.getElementById("pwModal").classList.add("show");
+      setTimeout(() => document.getElementById("pwInput").focus(), 60);
+    });
+    document.getElementById("pwInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") checkPw();
+    });
+    function checkPw() {
+      const val = document.getElementById("pwInput").value.trim();
+      if (val === ADMIN_PASSWORD) {
+        adminMode = true;
+        document.body.classList.add("admin-mode");
+        closeModal("pwModal");
+        toast("관리자 모드 열림!");
+      } else {
+        document.getElementById("pwErr").textContent = "암호가 틀렸어.";
+        const box = document.getElementById("pwBox");
+        box.classList.remove("shake");
+        void box.offsetWidth;
+        box.classList.add("shake");
+      }
+    }
+    function exitAdmin() {
+      adminMode = false;
+      document.body.classList.remove("admin-mode");
+      toast("관리자 모드 종료");
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+
+    function openEditor({ title, fields, onSave, onDelete }) {
+      document.getElementById("editTitle").textContent = title;
+      document.getElementById("editFields").innerHTML = fields.map(f => {
+        if (f.type === "textarea") {
+          return `<div class="field"><label>${esc(f.label)}</label><textarea id="ef_${f.key}">${esc(f.value)}</textarea></div>`;
         }
-
-        const tagChip = e.target.closest(".tag-chip");
-        if (tagChip) {
-          const tag = tagChip.dataset.tag;
-          searchInput.value = tag;
-          searchQuery = tag;
-          searchClearBtn.classList.add("visible");
-          renderGrids();
-          document.querySelector(".controls-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          return;
+        if (f.type === "select") {
+          return `<div class="field"><label>${esc(f.label)}</label><select id="ef_${f.key}">${f.options.map(o => `<option value="${esc(o)}" ${o === f.value ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></div>`;
         }
+        return `<div class="field"><label>${esc(f.label)}</label><input type="text" id="ef_${f.key}" value="${esc(f.value)}" placeholder="${esc(f.placeholder || "")}" /></div>`;
+      }).join("");
 
-        const actionBtn = e.target.closest("[data-action]");
-        if (!actionBtn) return;
-        const action = actionBtn.dataset.action;
-        const id = actionBtn.dataset.id;
-        const source = actionBtn.dataset.source;
-
-        if (action === "like") {
-          reactions.liked[id] = !reactions.liked[id];
-          saveReactions();
-          renderStatsAndTabs();
-          renderGrids();
-        } else if (action === "bookmark") {
-          reactions.bookmarked[id] = !reactions.bookmarked[id];
-          saveReactions();
-          showToast(reactions.bookmarked[id] ? "북마크에 추가했어요." : "북마크에서 해제했어요.");
-          renderStatsAndTabs();
-          renderGrids();
-        } else if (action === "edit" && isAdmin) {
-          const list = source === "official" ? appData.officialSites : appData.communitySites;
-          const item = list.find((x) => x.id === id);
-          if (item) openSiteModal({ mode: "edit", source, item });
-        } else if (action === "delete" && isAdmin) {
-          const listKey = source === "official" ? "officialSites" : "communitySites";
-          const item = appData[listKey].find((x) => x.id === id);
-          if (!item) return;
-          openConfirm(
-            "사이트 삭제",
-            `「${item.title}」 카드를 정말 삭제할까요?`,
-            () => {
-              appData[listKey] = appData[listKey].filter((x) => x.id !== id);
-              saveAppData(false);
-              renderAll();
-              showToast("사이트가 삭제되었습니다.", "success");
-            }
-          );
-        }
-      });
-
-      // Emoji & Gradient Pickers
-      document.getElementById("emojiPicker").addEventListener("click", (e) => {
-        const btn = e.target.closest(".emoji-opt");
-        if (!btn) return;
-        siteModalContext.emoji = btn.dataset.emoji;
-        renderPickers();
-      });
-      document.getElementById("gradientPicker").addEventListener("click", (e) => {
-        const btn = e.target.closest(".grad-opt");
-        if (!btn) return;
-        siteModalContext.gradient = btn.dataset.gradient;
-        renderPickers();
-      });
-
-      // Site Form Submit
-      document.getElementById("siteForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const title = document.getElementById("siteTitleInput").value.trim();
-        const rawUrl = document.getElementById("siteUrlInput").value.trim();
-        const category = document.getElementById("siteCategorySelect").value;
-        const creator = document.getElementById("siteCreatorInput").value.trim() || "익명";
-        const description = document.getElementById("siteDescInput").value.trim();
-        const tagsRaw = document.getElementById("siteTagsInput").value;
-        const err = document.getElementById("siteFormError");
-
-        const validUrl = normalizeUrl(rawUrl);
-        if (!validUrl) {
-          err.textContent = "URL은 https:// 로 시작하는 올바른 주소여야 합니다.";
-          return;
-        }
-        if (!title || !description) {
-          err.textContent = "사이트 이름과 한 줄 소개를 입력해 주세요.";
-          return;
-        }
-
-        const tags = tagsRaw
-          .split(",")
-          .map((t) => t.trim().replace(/^#/, ""))
-          .filter(Boolean)
-          .slice(0, 8);
-
-        const listKey = siteModalContext.source === "official" ? "officialSites" : "communitySites";
-
-        if (siteModalContext.mode === "edit" && siteModalContext.editId) {
-          const target = appData[listKey].find((x) => x.id === siteModalContext.editId);
-          if (target) {
-            target.title = title;
-            target.url = validUrl;
-            target.category = category;
-            target.creator = creator;
-            target.description = description;
-            target.tags = tags;
-            target.emoji = siteModalContext.emoji;
-            target.gradient = siteModalContext.gradient;
-          }
-          showToast("수정 사항이 반영되었습니다.", "success");
-        } else {
-          const newItem = {
-            id: `${siteModalContext.source === "official" ? "off" : "com"}-${Date.now()}`,
-            title,
-            url: validUrl,
-            category,
-            description,
-            tags: tags.length ? tags : [category],
-            emoji: siteModalContext.emoji,
-            gradient: siteModalContext.gradient,
-            creator,
-            likes: 0,
-            createdAt: todayISO()
-          };
-          appData[listKey].unshift(newItem);
-          showToast(
-            siteModalContext.source === "official"
-              ? "새 공식 사이트가 추가되었어요!"
-              : "커뮤니티에 사이트가 공유되었어요!",
-            "success"
-          );
-          if (siteModalContext.source === "community" && activeTab === "official") {
-            activeTab = "community";
-          }
-        }
-
-        saveAppData(false);
-        closeModal("siteModal");
-        renderAll();
-      });
-
-      // Admin Toolbar & Shortcuts
-      document.getElementById("tbAddOfficial").addEventListener("click", () => {
-        openSiteModal({ mode: "add", source: "official" });
-      });
-      document.getElementById("sectionAddOfficialBtn").addEventListener("click", () => {
-        openSiteModal({ mode: "add", source: "official" });
-      });
-      document.getElementById("tbCategories").addEventListener("click", () => {
-        renderCategoryManager();
-        openModal("categoryModal");
-      });
-      document.getElementById("tbEditSiteInfo").addEventListener("click", openSiteInfoModal);
-      document.getElementById("heroEditShortcut").addEventListener("click", openSiteInfoModal);
-      document.getElementById("tbSaveLocal").addEventListener("click", () => saveAppData(true));
-      document.getElementById("tbDownloadHtml").addEventListener("click", downloadUpdatedHtml);
-      document.getElementById("tbReset").addEventListener("click", () => {
-        openConfirm(
-          "초기값 복원",
-          "브라우저에 저장된 수정 내역과 커뮤니티 등록 글을 모두 초기값으로 되돌릴까요?",
-          () => {
-            appData = cloneDeep(DEFAULT_DATA);
-            writeStorage(STORAGE_KEY, appData);
-            activeCategory = "전체";
-            searchQuery = "";
-            document.getElementById("searchInput").value = "";
-            document.getElementById("searchClearBtn").classList.remove("visible");
-            renderAll();
-            showToast("초기값으로 복원했어요.", "success");
-          },
-          "복원하기"
-        );
-      });
-      document.getElementById("tbExitAdmin").addEventListener("click", () => setAdminMode(false));
-
-      // Category Add / Delete
-      document.getElementById("addCategoryBtn").addEventListener("click", () => {
-        const input = document.getElementById("newCategoryInput");
-        const err = document.getElementById("categoryError");
-        const val = input.value.trim();
-        if (!val) {
-          err.textContent = "카테고리 이름을 입력해 주세요.";
-          return;
-        }
-        if (val === "전체" || appData.categories.includes(val)) {
-          err.textContent = "이미 존재하는 카테고리입니다.";
-          return;
-        }
-        appData.categories.push(val);
-        input.value = "";
-        err.textContent = "";
-        saveAppData(false);
-        renderCategoryManager();
-        renderCategoryPills();
-        showToast(`「${val}」 카테고리를 추가했어요.`, "success");
-      });
-
-      document.getElementById("categoryManageList").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-delete-cat]");
-        if (!btn) return;
-        const target = btn.dataset.deleteCat;
-        if (appData.categories.length <= 1) return;
-        appData.categories = appData.categories.filter((c) => c !== target);
-        if (activeCategory === target) activeCategory = "전체";
-        saveAppData(false);
-        renderCategoryManager();
-        renderCategoryPills();
-        renderGrids();
-        showToast(`「${target}」 카테고리를 삭제했어요.`);
-      });
-
-      // Site Info Submit
-      document.getElementById("siteInfoForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        appData.meta = {
-          brandName: document.getElementById("infoBrandName").value.trim() || "My Creative Hub",
-          eyebrow: document.getElementById("infoEyebrow").value.trim(),
-          titleSuffix: document.getElementById("infoTitleSuffix").value,
-          subtitle: document.getElementById("infoSubtitle").value.trim(),
-          ownerName: document.getElementById("infoOwnerName").value.trim() || "허은서",
-          footer: document.getElementById("infoFooter").value.trim(),
-          showFirebaseNotice: document.getElementById("infoShowFirebaseNotice").checked
+      const delBtn = document.getElementById("editDelBtn");
+      if (onDelete) {
+        delBtn.style.display = "inline-flex";
+        delBtn.onclick = () => {
+          onDelete(); saveData(false); render(); closeModal("editModal"); toast("삭제 완료");
         };
-        saveAppData(false);
-        closeModal("siteInfoModal");
-        renderMeta();
-        showToast("기본 정보를 수정했어요.", "success");
-      });
+      } else {
+        delBtn.style.display = "none";
+      }
 
-      // Confirm Modal OK
-      document.getElementById("confirmModalOkBtn").addEventListener("click", () => {
-        const cb = confirmCallback;
-        confirmCallback = null;
-        closeModal("confirmModal");
-        if (typeof cb === "function") cb();
-      });
+      document.getElementById("editSaveBtn").onclick = () => {
+        const vals = {};
+        fields.forEach(f => { vals[f.key] = document.getElementById("ef_" + f.key).value; });
+        const ok = onSave(vals);
+        if (ok === false) return;
+        saveData(false);
+        render();
+        closeModal("editModal");
+        toast("적용 완료!");
+      };
+      document.getElementById("editModal").classList.add("show");
+    }
 
-      // Close Modals via buttons / backdrop / Escape
-      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    function openSiteEditor(kind, idx, isVisitorUpload = false) {
+      const list = kind === "official" ? data.official : data.community;
+      const isNew = idx < 0;
+      const item = isNew ? {
+        id: `${kind}-${Date.now()}`,
+        emoji: "🌐",
+        color: "#6366f1",
+        title: "",
+        url: "",
+        category: data.categories[0] || "기타",
+        desc: "",
+        tags: [],
+        creator: isVisitorUpload && currentUser ? currentUser.name : "운영자",
+        likes: 0
+      } : list[idx];
+
+      openEditor({
+        title: isVisitorUpload ? "내 사이트 업로드" : (isNew ? "새 사이트 추가" : "링크·정보 수정"),
+        fields: [
+          { key: "title", label: "사이트 이름", value: item.title, placeholder: "예: 내 포트폴리오" },
+          { key: "url", label: "사이트 URL (https:// 생략 가능)", value: item.url, placeholder: "예: abc.github.io/my-site/" },
+          { key: "category", label: "카테고리", type: "select", value: item.category, options: data.categories },
+          { key: "desc", label: "한 줄 소개", type: "textarea", value: item.desc },
+          { key: "tags", label: "태그 (쉼표로 구분)", value: (item.tags || []).join(", ") },
+          { key: "emoji", label: "대표 이모지", value: item.emoji },
+          { key: "color", label: "썸네일 포인트 색 (HEX)", value: item.color },
+          { key: "creator", label: "제작자 이름", value: item.creator }
+        ],
+        onSave: v => {
+          const cleanTitle = v.title.trim();
+          const cleanUrl = normalizeUrl(v.url);
+          if (!cleanTitle || !cleanUrl) {
+            toast("이름과 URL은 꼭 입력해줘!");
+            return false;
+          }
+          const updated = {
+            ...item,
+            title: cleanTitle,
+            url: cleanUrl,
+            category: v.category,
+            desc: v.desc.trim(),
+            tags: v.tags.split(",").map(t => t.trim()).filter(Boolean),
+            emoji: v.emoji.trim() || "🌐",
+            color: v.color.trim() || "#6366f1",
+            creator: v.creator.trim() || "익명"
+          };
+          if (isNew) list.unshift(updated);
+          else list[idx] = updated;
+          return true;
+        },
+        onDelete: !isNew ? () => list.splice(idx, 1) : null
       });
-      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-        backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) backdrop.classList.remove("open");
-        });
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+    }
+
+    function openCatManager() {
+      openEditor({
+        title: "카테고리 관리",
+        fields: [{
+          key: "cats",
+          label: "카테고리 목록 (한 줄에 하나씩)",
+          type: "textarea",
+          value: data.categories.join("\n")
+        }],
+        onSave: v => {
+          const next = v.cats.split("\n").map(s => s.trim()).filter(Boolean);
+          if (!next.length) { toast("최소 1개는 있어야 해!"); return false; }
+          data.categories = next;
+          return true;
         }
       });
     }
 
-    // Boot
-    function init() {
-      initTheme();
-      bindEvents();
-      renderAll();
+    function openBasicEditor() {
+      openEditor({
+        title: "기본 정보 수정",
+        fields: [
+          { key: "brand", label: "상단 브랜드명", value: data.brand },
+          { key: "heroSub", label: "히어로 소개 문구", type: "textarea", value: data.heroSub },
+          { key: "footerText", label: "푸터 문구", value: data.footerText }
+        ],
+        onSave: v => Object.assign(data, v)
+      });
     }
 
-    document.addEventListener("DOMContentLoaded", init);
+    function resetData() {
+      if (!confirm("모든 변경사항을 초기값으로 되돌릴까?")) return;
+      data = structuredClone(DEFAULT_DATA);
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+      toast("초기값으로 복원됨!");
+    }
+
+    function downloadUpdatedHtml() {
+      const exportData = structuredClone(data);
+      exportData.dataVersion = Date.now(); // 업로드 시 구버전 localStorage보다 최신값 우선!
+      data.dataVersion = exportData.dataVersion;
+      saveData(false);
+
+      const wasAdmin = adminMode;
+      if (wasAdmin) document.body.classList.remove("admin-mode");
+      let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const replacement = "/* DEFAULT_DATA_START */\n    const DEFAULT_DATA = " +
+        JSON.stringify(exportData, null, 2) + ";\n    /* DEFAULT_DATA_END */";
+      html = html.replace(/\/\* DEFAULT_DATA_START \*\/[\s\S]*?\/\* DEFAULT_DATA_END \*\//, replacement);
+      if (wasAdmin) document.body.classList.add("admin-mode");
+
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("최신 링크가 담긴 index.html 다운로드 완료!");
+    }
+
+    render();
   </script>
 </body>
 </html>
